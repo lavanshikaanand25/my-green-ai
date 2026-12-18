@@ -39,8 +39,4 @@ reply = response.choices[0].message.content
 
 with st.chat_message("assistant"):
     st.markdown(reply)
-               
-  st.session_state.messages.append({
-      "role": "assistant",
-       "content": reply
-  })
+st.session_state.messages.append({"role": "assistant","content": reply})
