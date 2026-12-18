@@ -11,7 +11,7 @@ client= OpenAI(
   api_key=st.secrets["API_KEY"],
 )
 
-Give your AI a personality (System Prompt)
+# Give your AI a personality (System Prompt)
 SYSTEM_PROMPT ={
   "role": "system",
   "content": "You are a friendly, helpful AI assistant. Keep answers clear,accurate, and easy to understand."
