@@ -6,7 +6,7 @@ st.title("\U0001F331 My Green AI")
 st.caption("Powered by a fast, energy-efficient open-weight model.")
 
 # Connect to Groq using your secret API key
-client=Open AI(
+client= OpenAI(
   base_url="https://api.groq.com/openai/v1",
   api_key=st.secrets["API_KEY"],
 )
