@@ -18,16 +18,16 @@ SYSTEM_PROMPT ={
 }
 # Start chat history
 if "messages" not in st.session_state:
-  st.session_state.message = [SYSTEM_PROMPT]
+  st.session_state.messages = [SYSTEM_PROMPT]
 
 # Display past messages (skip the hidden system prompt)
-for msg in st.session_state.message[1:]:
+for msg in st.session_state.messages[1:]:
   with st.chat_message(msg["role"]):
-    st.markdown(["content"])
+    st.markdown(msg["content"])
 
 # When the user sends a message
 if prompt := st.chat_input("Ask me anything...."):
-  st.session_state.message.append({"role": "user", "content": prompt})
+  st.session_state.messages.append({"role": "user", "content": prompt})
   with st.chat_message("user"):
     st.markdown(prompt)
 
@@ -39,4 +39,4 @@ reply = response.choices[0].message.content
 
 with st.chat_message("assistant"):
     st.markdown(reply)
-  st.session_state.messages.append({"role":"assistant" , "content": reply})
+  st.session_state.messages.append({"role": "assistant", "content": reply})
